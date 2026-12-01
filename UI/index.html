@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>LOST & FOUND</title>
+    <meta name="description" content="LOST & FOUND adalah pusat laporan barang hilang dan barang temuan. Laporkan kehilangan, cari barangmu, dan bantu barang kembali ke pemiliknya.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tugasAkhir/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LOST & FOUND">
+    <meta property="og:description" content="Laporkan barang hilang atau temuan dan bantu barang kembali ke pemiliknya.">
+    <meta property="og:url" content="https://tugasAkhir/">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#0f6e5c">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;%3E%3Ctext y=&#x27;.9em&#x27; font-size=&#x27;90&#x27;%3E🔎%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lost & Found Report Center",
+        "url": "https://tugasAkhir/",
+        "inLanguage": "id",
+        "description": "Pusat laporan barang hilang dan barang temuan."
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div>
+          <div class="logo">LOST & FOUND</div>
+          <div class="tag">Cari Barang Hilang? Disini aja!</div>
+        </div>
+        <div class="sec">DASHBOARD</div>
+        <nav id="nav1"></nav>
+        <hr>
+        <div class="sec section-heading-reset">Bantuan</div>
+        <nav id="nav2"></nav>
+        <div class="help">
+          <b>Kehilangan sesuatu?</b>
+          <a href="#panduan">Lihat panduan →</a>
+        </div>
+        <div class="copy">LOST & FOUND • 2026</div>
+      </aside>
+      <div>
+        <header>
+          <div class="crumb" id="crumb"></div>
+          <div class="hr"><span class="t">Pusat barang hilang &amp; temuan</span><a class="btn" href="#panduan">Panduan</a></div>
+        </header>
+        <main id="view">
+          <noscript>
+            <h1>TemuKembali – Pusat barang hilang &amp; temuan</h1>
+          </noscript>
+        </main>
+      </div>
+    </div>
+    <script>
+      var CATS = ["Tas & Dompet", "Kunci", "Elektronik", "Dokumen & Kartu", "Pakaian & Aksesoris", "Lainnya"];
+      var ST = ["Belum Ditangani", "Dalam Proses", "Selesai"];
+      var NAMES = ["Nadia Putri", "Raka Pratama", "Sinta Dewi", "Bagas Wicaksono", "Laras Ayu", "Dimas Saputra"];
+      var D = [];
+      (function () {
+          var big = [
+              [24, "Dompet kulit cokelat", 0, "H", "Perpustakaan pusat", "2025-06-18", 0],
+              [23, "Kunci motor Honda", 1, "T", "Parkiran gedung B", "2025-06-18", 1],
+              [22, "Headphone Sony hitam", 2, "H", "Kantin utama", "2025-06-17", 0],
+              [21, "Kartu tanda mahasiswa", 3, "T", "Lobi gedung A", "2025-06-17", 2],
+              [20, "Jaket denim biru", 4, "T", "Lapangan olahraga", "2025-06-16", 1],
+              [19, "Botol minum hijau", 5, "H", "Ruang kelas 203", "2025-06-16", 2],
+              [18, "Kacamata bingkai hitam", 4, "H", "Ruang diskusi 1", "2025-06-15", 1],
+              [17, "Kunci kos dan gantungan biru", 1, "H", "Area parkir timur", "2025-06-14", 0],
+              [16, "Kartu akses perpustakaan", 3, "H", "Gedung serbaguna", "2025-06-13", 2],
+              [15, "Payung lipat abu-abu", 5, "T", "Halte kampus", "2025-06-15", 0],
+              [14, "Tas ransel hitam", 0, "T", "Ruang seminar", "2025-06-14", 1],
+              [13, "Pengisi daya laptop", 2, "T", "Laboratorium komputer", "2025-06-13", 0],
+              [12, "Jam tangan hitam", 4, "H", "Masjid kampus", "2025-06-12", 1],
+              [11, "Flashdisk 64GB", 2, "H", "Ruang komputer", "2025-06-11", 2],
+              [10, "Buku catatan merah", 5, "H", "Aula utama", "2025-06-10", 0],
+              [9, "KTP atas nama Rina", 3, "T", "Pos satpam", "2025-06-09", 2],
+              [8, "Dompet kain batik", 0, "H", "Pasar kampus", "2025-06-08", 2],
+              [7, "Kunci loker 114", 1, "T", "Gedung olahraga", "2025-06-07", 2],
+              [6, "Earphone putih", 2, "H", "Taman fakultas", "2025-06-06", 1],
+              [5, "Topi hitam polos", 4, "T", "Kantin belakang", "2025-06-05", 0],
+              [4, "Kalkulator ilmiah", 2, "H", "Ruang ujian B", "2025-06-04", 0],
+              [3, "Mukena putih", 4, "H", "Musala fakultas", "2025-06-03", 2],
+              [2, "Tumbler abu-abu", 5, "T", "Ruang dosen", "2025-06-02", 2],
+              [1, "Kartu ATM biru", 3, "H", "Mesin ATM kampus", "2025-06-01", 0]
+          ];
+          big.forEach(function (r) {
+              D.push({ id: r[0], name: r[1], cat: CATS[r[2]], type: r[3] == "H" ? "hilang" : "temuan", loc: r[4], date: r[5], status: r[6], by: NAMES[r[0] % 6], contact: "0812" + (10000000 + r[0] * 7919).toString().slice(0, 8),
+                  desc: r[0] == 24 ? "Dompet kulit berwarna cokelat tua dengan dua lipatan. Terdapat jahitan berwarna krem di bagian tepi dan goresan kecil pada sudut kanan bawah." : "Ciri umum: " + r[1].toLowerCase() + ". Hubungi pelapor untuk mencocokkan ciri khusus.",
+                  hist: [{ t: "Laporan dibuat", d: r[5] }] });
+          });
+      })();
+      var BL = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      function fd(s) { var p = s.split("-"); return +p[2] + " " + BL[+p[1] - 1] + " " + p[0]; }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function pad(n) { return String(n).padStart(3, "0"); }
+      function mask(c) { return c.indexOf("@") > -1 ? c.replace(/^(.).*(@.*)$/, "$1•••$2") : c.slice(0, 4) + " •••• ••" + c.slice(-2); }
+      function badge(s) { return '<span class="badge s' + s + '">' + ST[s] + '</span>'; }
+      var V = document.getElementById("view"), flt = { q: "", cat: "", st: "", tab: "all", page: 1, route: "" }, formType = "hilang", editId = null;
+      function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200); }
+      function filtered(type) {
+          var q = flt.q.toLowerCase();
+          return D.filter(function (d) {
+              var ty = type || (flt.tab == "all" ? "" : flt.tab);
+              return (!ty || d.type == ty) && (!flt.cat || d.cat == flt.cat) && (flt.st === "" || d.status == +flt.st) && (!q || (d.name + " " + d.loc + " #" + pad(d.id) + " " + d.id).toLowerCase().indexOf(q) > -1);
+          }).sort(function (a, b) { return b.id - a.id; });
+      }
+      function opts(arr, all, sel) { return '<option value="">' + all + '</option>' + arr.map(function (a, i) { return '<option value="' + (all.indexOf("status") > -1 ? i : esc(a)) + '"' + (String(sel) === String(all.indexOf("status") > -1 ? i : a) && sel !== "" ? " selected" : "") + '>' + esc(a) + '</option>'; }).join(""); }
+      function filterBar() { return '<div class="bar"><input class="s" id="q" placeholder="Cari nama barang, lokasi, atau ID laporan..." value="' + esc(flt.q) + '"><button class="btn p" id="go">Cari</button><select id="fc">' + opts(CATS, "Semua kategori", flt.cat) + '</select><select id="fs">' + opts(ST, "Semua status", flt.st) + '</select>'; }
+      function bindBar(redraw) {
+          var q = document.getElementById("q");
+          function apply() { flt.q = q.value; flt.page = 1; redraw(); }
+          document.getElementById("go").onclick = apply;
+          q.onkeydown = function (e) { if (e.key == "Enter")
+              apply(); };
+          document.getElementById("fc").onchange = function (e) { flt.cat = e.target.value; flt.page = 1; redraw(); };
+          document.getElementById("fs").onchange = function (e) { flt.st = e.target.value; flt.page = 1; redraw(); };
+          var r = document.getElementById("rs");
+          if (r)
+              r.onclick = function () { flt.q = ""; flt.cat = ""; flt.st = ""; flt.page = 1; redraw(); };
+      }
+      function pager(total, per, rerender) {
+          var pages = Math.max(1, Math.ceil(total / per)), p = Math.min(flt.page, pages), a = total ? (p - 1) * per + 1 : 0, b = Math.min(total, p * per), h = '<div class="pg"><span>Menampilkan ' + a + "–" + b + " dari " + total + ' laporan</span><div><button data-p="' + (p - 1) + '"' + (p < 2 ? " disabled" : "") + '>Sebelumnya</button>';
+          for (var i = 1; i <= pages; i++)
+              h += '<button class="num' + (i == p ? " on" : "") + '" data-p="' + i + '">' + i + "</button>";
+          return h + '<button data-p="' + (p + 1) + '"' + (p >= pages ? " disabled" : "") + '>→</button></div></div>';
+      }
+      function bindPager(redraw) { document.querySelectorAll(".pg button").forEach(function (b) { b.onclick = function () { flt.page = +b.dataset.p; redraw(); window.scrollTo(0, 0); }; }); }
+      function count(t) { return D.filter(function (d) { return !t || d.type == t; }).length; }
+      function pageAll() {
+          var all = count(), h = count("hilang"), t = count("temuan"), s = D.filter(function (d) { return d.status == 2; }).length;
+          function draw() {
+              var list = filtered(), p = Math.min(flt.page, Math.max(1, Math.ceil(list.length / 6))), rows = list.slice((p - 1) * 6, p * 6);
+              document.getElementById("tbl").innerHTML = (rows.length ? '<div class="tw"><table><thead><tr><th>Barang / Kategori</th><th>Jenis</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th class="text-center">Aksi</th></tr></thead><tbody>' + rows.map(function (d) { return '<tr><td><b>' + esc(d.name) + '</b><small>' + esc(d.cat) + ' · #' + pad(d.id) + '</small></td><td><span class="j ' + (d.type == "hilang" ? "red" : "grn") + '">' + d.type.toUpperCase() + '</span></td><td>' + esc(d.loc) + '</td><td class="muted-text">' + fd(d.date) + '</td><td>' + badge(d.status) + '</td><td class="text-center"><a class="btn sm" href="#detail-' + d.id + '">Lihat detail</a></td></tr>'; }).join("") + '</tbody></table></div>' : '<div class="empty">Tidak ada laporan yang cocok.</div>') + pager(list.length, 6);
+              bindPager(draw);
+              document.querySelectorAll(".tabs button").forEach(function (b) { b.className = b.dataset.t == flt.tab ? "on" : ""; var n = b.dataset.t == "all" ? all : count(b.dataset.t); b.querySelector("em").textContent = count(b.dataset.t == "all" ? "" : b.dataset.t); });
+          }
+          V.innerHTML = '<div class="top"><div><h1>Kelola laporan, temukan kembali.</h1><p class="sub">Satu tempat untuk menghubungkan barang hilang dengan pemiliknya.</p></div><a class="btn p" href="#tambah">+ &nbsp;Tambah laporan</a></div>' +
+              '<div class="stats"><div class="card stat"><small>Total laporan</small><div><strong>' + all + '</strong><span>Semua laporan tercatat</span></div></div><div class="card stat"><small>Barang hilang</small><div><strong class="red">' + h + '</strong><span>Bantu temukan pemiliknya</span></div></div><div class="card stat"><small>Barang temuan</small><div><strong class="grn">' + t + '</strong><span>Menunggu untuk kembali</span></div></div><div class="card stat"><small>Selesai</small><div><strong class="grn">' + pad(s).slice(1) + '</strong><span>Sudah kembali ke pemiliknya</span></div></div></div>' +
+              '<div class="banner"><div><b>Menemukan barang? Jadilah alasan seseorang tersenyum hari ini.</b><span>Laporkan detail barang dan lokasi penemuan agar lebih cepat kembali.</span></div><a class="lnk" href="#tambah-temuan">Buat laporan temuan →</a></div>' +
+              '<div class="card"><div class="top no-bottom-margin"><h2 class="section-title">Daftar laporan</h2><span class="sub small-text">Temukan barang berdasarkan nama, lokasi, atau ID laporan.</span></div>' + filterBar() + '<button class="btn" id="rs">Reset</button></div><div class="tabs"><button data-t="all">Semua laporan <em class="cnt tab-count"></em></button><button data-t="hilang">Hilang <em class="tab-count"></em></button><button data-t="temuan">Temuan <em class="tab-count"></em></button><span>Terbaru lebih dulu</span></div><div id="tbl"></div></div>' +
+              '<div class="foot"><span>Jaga privasi. Informasi kontak pelapor hanya ditampilkan pada detail laporan.</span><span>Data contoh untuk pratinjau UI</span></div>';
+          document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { flt.tab = b.dataset.t; flt.page = 1; draw(); }; });
+          bindBar(draw);
+          draw();
+      }
+      function pageType(type) {
+          var H = type == "hilang", lab = H ? "Terakhir terlihat" : "Ditemukan di";
+          function draw() {
+              var list = filtered(type), p = Math.min(flt.page, Math.max(1, Math.ceil(list.length / 6))), rows = list.slice((p - 1) * 6, p * 6);
+              document.getElementById("cards").innerHTML = (rows.length ? '<div class="grid2">' + rows.map(function (d) { return '<div class="card rc"><div class="h"><div><b>' + esc(d.name) + '</b><small>' + esc(d.cat) + '</small></div>' + badge(d.status) + '</div><dl><dt>' + lab + '</dt><dd>' + esc(d.loc) + '</dd><dt>Tanggal</dt><dd>' + fd(d.date) + '</dd></dl><div class="f"><span>Laporan #' + pad(d.id) + '</span><a class="lnk" href="#detail-' + d.id + '">Lihat detail →</a></div></div>'; }).join("") + '</div>' : '<div class="card empty">Tidak ada laporan yang cocok.</div>') + pager(list.length, 6);
+              document.getElementById("info").textContent = "Menampilkan " + rows.length + " dari " + list.length + " laporan · Terbaru lebih dulu";
+              bindPager(draw);
+          }
+          V.innerHTML = '<div class="top"><div><h1>' + (H ? "Barang hilang" : "Barang temuan") + '</h1><p class="sub">' + (H ? "Bantu temukan barang yang sedang dicari pemiliknya." : "Mungkin barang yang kamu cari sudah ditemukan di sini.") + '</p></div><a class="btn p" href="#tambah' + (H ? "" : "-temuan") + '">+ &nbsp;' + (H ? "Laporkan kehilangan" : "Laporkan temuan") + '</a></div>' +
+              '<div class="banner big"><div class="inline-flex-center"><span class="n">' + count(type) + '</span><div><b>Laporan barang ' + type + '</b><span>' + (H ? "Kenali cirinya, lihat lokasinya, lalu bantu hubungkan kembali." : "Cocokkan ciri barang sebelum menghubungi pelapor.") + '</span></div></div><div><span>' + (H ? "Menemukan barang?" : "Belum menemukan barangmu?") + '</span><a class="lnk link-block" href="#tambah' + (H ? "-temuan" : "") + '">' + (H ? "Buat laporan temuan →" : "Buat laporan kehilangan →") + '</a></div></div>' +
+              '<div class="card filter-card">' + filterBar() + '</div><div class="row no-bottom-margin"><small id="info"></small><button class="lnk" id="rs">Reset filter</button></div></div><div id="cards"></div>' +
+              '<div class="foot"><span>Data contoh untuk pratinjau UI</span></div>';
+          var bar = V.querySelector(".bar");
+          bar.parentNode.style.marginBottom = "0";
+          bar.style.margin = "0 0 10px";
+          bindBar(draw);
+          draw();
+      }
+      function pageDetail(id) {
+          var d = D.filter(function (x) { return x.id == id; })[0];
+          if (!d) {
+              V.innerHTML = '<a class="back" href="#semua">← Kembali ke semua laporan</a><div class="card empty">Laporan tidak ditemukan.</div>';
+              return;
+          }
+          V.innerHTML = '<a class="back" href="#semua">← &nbsp;Kembali ke semua laporan</a><div class="top"><div><h1>' + esc(d.name) + '</h1><p class="sub">Laporan #' + pad(d.id) + ' · Dibuat pada ' + fd(d.date) + '</p></div><a class="btn" href="#edit-' + d.id + '">Edit laporan</a></div>' +
+              '<div class="cols"><div><div class="card"><div class="flex-between"><h2>Informasi barang</h2><span class="chip ' + (d.type == "hilang" ? "hl" : "tm") + '">' + d.type.toUpperCase() + '</span></div><div class="kv"><div><small>Kategori</small><b>' + esc(d.cat) + '</b></div><div><small>Tanggal ' + (d.type == "hilang" ? "kehilangan" : "penemuan") + '</small><b>' + fd(d.date) + '</b></div><div><small>Lokasi ' + (d.type == "hilang" ? "terakhir" : "penemuan") + '</small><b>' + esc(d.loc) + '</b></div><div><small>ID laporan</small><b>#' + pad(d.id) + '</b></div></div><div class="desc"><b>Deskripsi barang</b><p>' + esc(d.desc) + '</p><p class="m">' + (d.type == "hilang" ? "Jika menemukan barang dengan ciri serupa, silakan hubungi pelapor." : "Cocokkan ciri khusus bersama pemilik sebelum menyerahkan barang.") + '</p></div></div>' +
+              '<div class="card"><h2>Informasi pelapor</h2><small class="muted-text">Gunakan kontak ini hanya untuk keperluan pengembalian barang.</small><div class="row contact-row"><div class="contact-details"><div><small>Nama pelapor</small><b class="contact-value">' + esc(d.by) + '</b></div><div><small>Kontak</small><b class="contact-value">' + esc(mask(d.contact)) + '</b></div></div><button class="btn p contact-action" id="ct">Hubungi pelapor</button></div><small class="contact-note">Data contoh • Kontak disamarkan untuk pratinjau desain.</small></div></div>' +
+              '<div><div class="card"><h2>Status penanganan</h2><div class="status-current" id="cur">' + badge(d.status) + '</div><p class="status-description">' + ["Laporan tercatat dan menunggu tindak lanjut.", "Pencarian, pencocokan, atau konfirmasi sedang berlangsung.", "Barang sudah kembali dan penanganan laporan selesai."][d.status] + '</p><div class="fld status-field"><label>Ubah status</label><select id="ss">' + ST.map(function (s, i) { return '<option value="' + i + '"' + (i == d.status ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select></div><button class="btn p full-width-button" id="sv">Simpan status</button></div>' +
+              '<div class="card"><h2>Riwayat laporan</h2>' + d.hist.map(function (h, i) { return '<div class="hist"><span>' + pad(i + 1).slice(1) + '</span><div><b>' + esc(h.t) + '</b><small>' + fd(h.d) + (i == 0 ? " • " + esc(d.by) : "") + '</small></div></div>'; }).join("") + (d.hist.length < 2 ? '<hr class="status-divider"><small class="muted-note">Belum ada pembaruan status.</small>' : "") + '</div></div></div>' +
+              '<div class="card mint privacy-callout"><b class="strong-text">Pastikan barang kembali ke orang yang tepat.</b><p>Cocokkan ciri khusus bersama pemilik sebelum menyerahkan barang. Jangan membagikan data pribadi secara terbuka.</p></div><div class="foot"><span>Data contoh untuk pratinjau UI</span></div>';
+          document.getElementById("ct").onclick = function () { toast("Kontak disamarkan pada pratinjau ini"); };
+          document.getElementById("sv").onclick = function () {
+              var n = +document.getElementById("ss").value;
+              if (n == d.status) {
+                  toast("Status tidak berubah");
+                  return;
+              }
+              d.status = n;
+              d.hist.push({ t: "Status diubah menjadi " + ST[n], d: new Date().toISOString().slice(0, 10) });
+              toast("Status disimpan");
+              pageDetail(id);
+          };
+      }
+      function pageForm(type, edit) {
+          var d = edit ? D.filter(function (x) { return x.id == edit; })[0] : null;
+          editId = d ? d.id : null;
+          formType = d ? d.type : type;
+          function t() { return '<button type="button" class="type' + (formType == "hilang" ? " on" : "") + '" data-t="hilang"><b>Barang hilang <i>Dipilih</i></b><small>Saya sedang mencari barang saya.</small></button><button type="button" class="type' + (formType == "temuan" ? " on" : "") + '" data-t="temuan"><b>Barang temuan <i>Dipilih</i></b><small>Saya menemukan barang seseorang.</small></button>'; }
+          function f(k, l, ph, v, ty) { return '<div class="fld"><label>' + l + '</label><input id="f_' + k + '" type="' + (ty || "text") + '" placeholder="' + ph + '" value="' + esc(v || "") + '"><div class="err">Wajib diisi</div></div>'; }
+          V.innerHTML = '<a class="back" href="#semua">← &nbsp;Kembali ke semua laporan</a><div class="top"><div><h1>' + (d ? "Edit laporan" : "Buat laporan baru") + '</h1><p class="sub">Lengkapi informasi berikut untuk membantu barang kembali ke pemiliknya.</p></div><small class="required-note">Semua kolom wajib diisi</small></div>' +
+              '<div class="cols"><div class="card"><h2>Informasi barang</h2><small class="muted-text">Ceritakan barang yang hilang atau kamu temukan.</small><div class="fld form-section"><label>Jenis laporan</label><div class="types" id="ty">' + t() + '</div></div>' +
+              f("name", "Nama barang", "Contoh: Dompet kulit cokelat", d && d.name) +
+              '<div class="two"><div class="fld"><label>Kategori</label><select id="f_cat"><option value="">Pilih kategori barang</option>' + CATS.map(function (c) { return '<option' + (d && d.cat == c ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select><div class="err">Wajib dipilih</div></div>' + f("date", "Tanggal kehilangan / penemuan", "", d && d.date, "date") + '</div>' +
+              '<div class="fld"><label>Deskripsi barang</label><textarea id="f_desc" rows="4" placeholder="Tuliskan warna, merek, ciri khusus, dan kronologi singkat.">' + esc(d ? d.desc : "") + '</textarea><div class="err">Wajib diisi</div></div>' +
+              f("loc", "Lokasi kehilangan / penemuan", "Contoh: Perpustakaan pusat, lantai 2", d && d.loc) +
+              '<hr class="section-divider"><h2 class="form-section-title">Informasi pelapor</h2><div class="two">' + f("by", "Nama pelapor", "Masukkan nama lengkap", d && d.by) + f("contact", "Kontak", "Nomor telepon atau email aktif", d && d.contact) + '</div>' +
+              '<div class="actions"><small>Periksa kembali informasi sebelum mengirim.</small><div><button class="btn form-action-button" id="bt">Batal</button><button class="btn p form-action-button" id="kr">' + (d ? "Simpan perubahan" : "Kirim laporan") + '</button></div></div></div>' +
+              '<div><div class="card tips"><h2 class="tips-title">Laporan yang jelas,<br><span class="grn">peluang kembali lebih besar.</span></h2><div><i>01</i><span><b>Gunakan nama yang spesifik</b><small>Sertakan jenis, merek, atau warna barang.</small></span></div><div><i>02</i><span><b>Tambahkan ciri pembeda</b><small>Detail kecil membantu proses pencocokan.</small></span></div><div><i>03</i><span><b>Pastikan lokasi dan tanggal tepat</b><small>Informasi ini memudahkan penelusuran.</small></span></div></div>' +
+              '<div class="card mint card-spaced-top"><h2>Privasi tetap terjaga</h2><p>Kontak digunakan untuk menghubungi pelapor terkait barang, bukan untuk ditampilkan pada daftar umum.</p><p class="privacy-warning">Hindari mencantumkan PIN, kata sandi, atau nomor identitas lengkap pada deskripsi.</p></div></div></div>';
+          document.querySelectorAll("#ty .type").forEach(function (b) { b.onclick = function () { formType = b.dataset.t; document.getElementById("ty").innerHTML = t(); pageFormBind(); }; });
+          function pageFormBind() { document.querySelectorAll("#ty .type").forEach(function (b) { b.onclick = function () { formType = b.dataset.t; document.getElementById("ty").innerHTML = t(); pageFormBind(); }; }); }
+          document.getElementById("bt").onclick = function () { location.hash = d ? "detail-" + d.id : "semua"; };
+          document.getElementById("kr").onclick = function () {
+              var ids = ["name", "cat", "date", "desc", "loc", "by", "contact"], ok = true, v = {};
+              ids.forEach(function (k) { var e = document.getElementById("f_" + k); v[k] = e.value.trim(); var bad = !v[k]; e.classList.toggle("bad", bad); if (bad)
+                  ok = false; });
+              if (!ok) {
+                  toast("Lengkapi semua kolom");
+                  return;
+              }
+              if (d) {
+                  d.name = v.name;
+                  d.cat = v.cat;
+                  d.date = v.date;
+                  d.desc = v.desc;
+                  d.loc = v.loc;
+                  d.by = v.by;
+                  d.contact = v.contact;
+                  d.type = formType;
+                  d.hist.push({ t: "Laporan diperbarui", d: new Date().toISOString().slice(0, 10) });
+                  toast("Perubahan disimpan");
+                  location.hash = "detail-" + d.id;
+              }
+              else {
+                  var n = Math.max.apply(null, D.map(function (x) { return x.id; })) + 1;
+                  D.push({ id: n, name: v.name, cat: v.cat, type: formType, loc: v.loc, date: v.date, status: 0, by: v.by, contact: v.contact, desc: v.desc, hist: [{ t: "Laporan dibuat", d: v.date }] });
+                  toast("Laporan terkirim");
+                  location.hash = "detail-" + n;
+              }
+          };
+      }
+      function pageCat() {
+          V.innerHTML = '<div class="top"><div><h1>Kategori barang</h1><p class="sub">Telusuri laporan berdasarkan jenis barang.</p></div></div><div class="stats category-grid">' + CATS.map(function (c) { var n = D.filter(function (d) { return d.cat == c; }).length; return '<button class="card cat" data-c="' + esc(c) + '"><span>' + esc(c) + '</span><strong>' + n + '</strong><span class="grn category-link">Lihat laporan →</span></button>'; }).join("") + '</div>';
+          V.querySelectorAll(".cat").forEach(function (b) { b.onclick = function () { flt = { q: "", cat: b.dataset.c, st: "", tab: "all", page: 1 }; location.hash = "semua"; }; });
+      }
+      function pageGuide() {
+          var steps = [["Pilih jenis laporan", "Pilih Barang hilang jika kamu kehilangan barang, atau Barang temuan jika kamu menemukan barang milik orang lain."], ["Lengkapi detail barang", "Isi nama, kategori, deskripsi, lokasi, dan tanggal. Sebutkan warna, merek, atau ciri khusus agar barang lebih mudah dicocokkan."], ["Tambahkan kontak pelapor", "Gunakan nama dan nomor telepon atau email yang aktif. Jangan menaruh informasi sensitif di deskripsi barang."], ["Kirim dan pantau laporan", "Periksa informasi, lalu tekan Kirim laporan. Buka detail untuk melihat status dan memperbaruinya saat penanganan berlangsung."]];
+          var faq = [["Bagaimana memilih kategori barang?", "Pilih kategori yang paling sesuai. Gunakan Lainnya jika barang tidak termasuk dalam kategori yang tersedia."], ["Informasinya salah, apakah bisa diubah?", "Bisa. Buka detail laporan lalu tekan Edit laporan untuk memperbarui informasi."], ["Apa yang dilakukan jika barang sudah kembali?", "Buka detail laporan dan ubah status menjadi Selesai agar laporan tidak dicari lagi."]];
+          V.innerHTML = '<div class="top page-heading"><div><h1>Panduan pelaporan</h1><p class="sub">Langkah sederhana untuk melapor dengan jelas, aman, dan mudah ditindaklanjuti.</p></div></div><div class="banner big guide-banner"><div><b class="guide-banner-title">Satu laporan bisa membuat perbedaan.</b><span>Kehilangan atau menemukan barang? Mulai dengan informasi yang tepat.<br>Ikuti empat langkah di bawah ini untuk membuat laporanmu.</span></div><a class="btn p guide-banner-action" href="#tambah">+ &nbsp;Buat laporan</a></div>' +
+              '<div class="cols"><div><div class="card"><h2>Cara membuat laporan</h2><small class="muted-text">Siapkan informasi barang dan kontak yang bisa dihubungi.</small><div class="guide-steps">' + steps.map(function (s, i) { return '<div class="step"><i>0' + (i + 1) + '</i><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div></div>'; }).join("") + '</div></div><div class="card"><h2>Pertanyaan umum</h2><div class="faq-list">' + faq.map(function (q, i) { return '<div class="faq' + (i == 0 ? " open" : "") + '"><button>' + q[0] + '<span>' + (i == 0 ? "−" : "+") + '</span></button><p>' + q[1] + '</p></div>'; }).join("") + '</div></div></div>' +
+              '<div><div class="card"><h2>Utamakan keamanan</h2><div class="tip"><b>Jaga informasi pribadi</b><p>Jangan bagikan PIN, kata sandi, atau nomor identitas lengkap.</p></div><div class="tip"><b>Cocokkan ciri khusus</b><p>Minta penjelasan ciri barang sebelum menyerahkannya.</p></div><div class="tip"><b>Pilih tempat yang aman</b><p>Lakukan serah terima di area publik atau melalui petugas setempat.</p></div></div>' +
+              '<div class="card card-spaced-top"><h2>Kenali status laporan</h2>' + ["Laporan tercatat, tetapi belum ditindaklanjuti.", "Pencarian, pencocokan, atau konfirmasi sedang berlangsung.", "Barang sudah kembali dan penanganan laporan selesai."].map(function (t, i) { return '<div class="status-guide-item">' + badge(i) + '<p class="status-guide-description">' + t + '</p></div>'; }).join("") + '</div></div></div><div class="foot"><span>Laporkan dengan jujur. Informasi yang akurat membantu proses pengembalian barang.</span></div>';
+          V.querySelectorAll(".faq button").forEach(function (b) { b.onclick = function () { var f = b.parentNode, o = f.classList.toggle("open"); b.lastChild.textContent = o ? "−" : "+"; }; });
+      }
+      var NAV1 = [["semua", "Semua laporan"], ["hilang", "Barang hilang"], ["temuan", "Barang temuan"], ["kategori", "Kategori barang"]];
+      function route() {
+          var h = location.hash.slice(1) || "semua", base = h.split("-")[0], on = h;
+          var crumbs = { semua: "Semua laporan", hilang: "Barang hilang", temuan: "Barang temuan", kategori: "Kategori barang", panduan: "Panduan pelaporan", tambah: "Tambah laporan", detail: "Detail laporan", edit: "Edit laporan" };
+          if (!crumbs[base]) {
+              h = "semua";
+              base = "semua";
+          }
+          if (flt.route != base && base != "tambah" && base != "edit") {
+              if (base != "semua" || flt.route == "")
+                  flt.q = flt.q;
+          }
+          if (flt.route != base) {
+              var keep = (base == "semua" && flt.cat && flt.route == "kategori");
+              if (!keep) {
+                  flt.q = "";
+                  flt.cat = "";
+                  flt.st = "";
+              }
+              flt.page = 1;
+              if (base != "semua")
+                  flt.tab = "all";
+          }
+          flt.route = base;
+          var cur = base == "detail" || base == "tambah" || base == "edit" ? "semua" : base;
+          document.getElementById("nav1").innerHTML = NAV1.map(function (n) { return '<a href="#' + n[0] + '" class="' + (n[0] == cur ? "on" : "") + '">' + n[1] + (n[0] == "semua" ? '<span class="cnt">' + D.length + "</span>" : "") + "</a>"; }).join("");
+          document.getElementById("nav2").innerHTML = '<a href="#panduan" class="' + (cur == "panduan" ? "on" : "") + '">Panduan pelaporan</a>';
+          document.getElementById("crumb").innerHTML = 'Ruang kerja<i>/</i><b>' + crumbs[base] + "</b>";
+          document.title = crumbs[base] + " – TemuKembali";
+          window.scrollTo(0, 0);
+          if (base == "semua")
+              pageAll();
+          else if (base == "hilang" || base == "temuan")
+              pageType(base);
+          else if (base == "kategori")
+              pageCat();
+          else if (base == "panduan")
+              pageGuide();
+          else if (base == "detail")
+              pageDetail(h.split("-")[1]);
+          else if (base == "edit")
+              pageForm("hilang", h.split("-")[1]);
+          else if (base == "tambah")
+              pageForm(h == "tambah-temuan" ? "temuan" : "hilang");
+      }
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+  </body>
+</html>
